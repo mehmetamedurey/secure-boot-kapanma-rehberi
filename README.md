@@ -1,88 +1,104 @@
-# Secure Boot’u açtıktan sonra bilgisayar kendiliğinden kapanıyorsa
+# Secure Boot’u açtıktan sonra bilgisayar kendiliğinden kapanıyorsa ne yapmalı?
 
-Secure Boot’u etkinleştirdikten sonra bilgisayarınız Windows’a giriyor ama birkaç dakika içinde kapanıyorsa, aşağıdaki adımlarla kapanmanın hangi koşulda tekrarlandığını kontrol edebilirsiniz. Rehber dizüstü ve masaüstü bilgisayarlar için geçerlidir. BIOS menülerinin adları modele göre değişebilir.
+“Secure Boot açınca bilgisayar kapanıyor” diyorsanız ve kapanma Windows masaüstü göründükten birkaç dakika sonra oluyorsa, ilk kontrolü Windows yüklenmeden yapın. Secure Boot (Güvenli Önyükleme), açılışta çalışacak yazılımın dijital imzasını denetler. Aşağıdaki adımlarla aynı güç kaynağında kapanmanın hangi koşullarda tekrarlandığını karşılaştırabilirsiniz.
+
+## 1. Önce BIOS ekranında bekleyin
+
+1. Dizüstünde adaptörü bağlayın ve test boyunca aynı güç kaynağını kullanın. Açık dosyalarınızı kaydedin.
+2. Aşağıdaki tabloda modelinizin giriş tuşunu bulun. Bilgisayarı açarken bu tuşla BIOS ayarlarına girin. BIOS (yeni cihazlarda UEFI), donanımı başlatıp Windows’un yüklenmesini sağlayan yerleşik yazılımdır.
+3. **Secure Boot açık kalsın.** Hiçbir ayarı değiştirmeden BIOS ana ekranında yaklaşık **10 dakika** bekleyin. Cihaz kapanırsa süreyi ve güç ışıklarının durumunu not edip testi durdurun.
 
 > [!WARNING]
-> Bilgisayar BIOS ekranında da kendiliğinden kapanıyorsa veya adaptör takılıyken güç ışıkları aniden sönüyorsa **BIOS güncellemesi başlatmayın**. Güncelleme sırasında güç kesilirse bilgisayar açılmayabilir. Önce güç bağlantısını ve donanımı teknik serviste kontrol ettirin.
+> **BIOS ekranında da kapanıyorsa BIOS güncellemesi başlatmayın.** Özellikle adaptör takılıyken güç ışıkları da sönüyorsa testlere devam etmeyin. Güncelleme sırasında güç kesilirse bilgisayar bir daha açılmayabilir. Gözleminizi üretici desteğine veya yetkili servise iletin.
 
-## 1. BIOS’a girin ve hiçbir ayarı değiştirmeden bekleyin
+## 2. Markanıza göre Secure Boot menüsünü bulun
 
-Dizüstü kullanıyorsanız adaptörü takın. Bilgisayarı açarken aşağıdaki tabloda belirtilen tuşla BIOS’a girin. İlk testte **Secure Boot açık kalsın**.
+BIOS’ta kapanma olmadıysa aşağıdan cihazınıza bakın. Tuşlar ve menüler modele ve BIOS sürümüne göre değişebilir. İlk sütundaki bağlantılar üreticinin yönergelerine gider. **Şimdilik yalnızca menüyü bulun.**
 
-| Bilgisayar | BIOS’a giriş | Secure Boot menüsü genellikle nerede? |
-|---|---|---|
-| ASUS dizüstü | Açarken `F2` tuşunu basılı tutun | Gerekirse `F7` → `Security` → `Secure Boot` |
-| Dell | Dell logosunda `F2` tuşuna birkaç kez basın | `Boot Configuration` → `Secure Boot` |
-| HP | Açarken `Esc`, ardından `F10` | `Boot Options` veya `Security` → `Secure Boot Configuration` |
-| Lenovo ThinkPad | Lenovo logosunda `F1` | `Security` → `Secure Boot` |
-| Lenovo IdeaPad | `F2` veya `Fn + F2` | Modele göre `Security` veya `Boot` |
-| Acer | Dizüstünde `F2`, masaüstünde genellikle `Delete` | `Boot` veya `Security` → `Secure Boot` |
-| MSI anakartlı toplama PC | `Delete` | Bazı modellerde `Settings` → `Advanced` → `Windows OS Configuration` |
-| Gigabyte anakartlı toplama PC | `Delete` | Genellikle `Advanced Mode` → `Boot` → `Secure Boot` |
+| Marka veya cihaz | BIOS’a giriş tuşu | Secure Boot menüsünün olası yeri |
+| --- | --- | --- |
+| [ASUS dizüstü](https://www.asus.com/tr/support/faq/1050047/) | F2’yi basılı tutarak açın | Gerekirse F7 ile Advanced Mode → Security → Secure Boot → Secure Boot Control |
+| [ASUS hazır masaüstü](https://www.asus.com/tr/support/faq/1050047/) | F2’yi basılı tutarak açın, bazı eski modellerde Del | Advanced Mode → Boot → Secure Boot → OS Type |
+| [ASUS anakartlı toplama PC](https://www.asus.com/tr/support/faq/1049829/) | Del | Advanced Mode → Boot → Secure Boot → OS Type |
+| [Dell dizüstü ve masaüstü](https://www.dell.com/support/kbdoc/en-us/000190116/how-to-enable-secure-boot-on-your-dell-device) | F2 | Boot Configuration → Secure Boot |
+| [HP ev tipi dizüstü](https://support.hp.com/tr-tr/document/ish_6930252-7044603-16) | Esc, ardından F10 | System Configuration → Boot Options → Secure Boot |
+| [HP iş tipi dizüstü ve HP masaüstü](https://support.hp.com/tr-tr/document/ish_6930252-7044603-16) | F10 | Security → Secure Boot Configuration |
+| [Lenovo ThinkPad](https://support.lenovo.com/gb/en/solutions/HT509044) | F1 | Security → Secure Boot |
+| [Lenovo IdeaPad](https://support.lenovo.com/tr/tr/solutions/ht500207) | [F2 veya Fn+F2](https://support.lenovo.com/tr/tr/solutions/ht500216) | Security → Secure Boot |
+| [Acer dizüstü](https://community.acer.com/en/en/kb/articles/88-how-to-enable-or-disable-secure-boot-on-an-acer-notebook) | F2 | Boot, Security veya Authentication → Secure Boot |
+| [Acer masaüstü](https://community.acer.com/en/en/kb/articles/87-how-to-enable-or-disable-secure-boot-on-an-acer-desktop) | Del, bazı modellerde F2 | Authentication, Security veya Boot → Secure Boot |
+| [MSI anakartlı toplama PC](https://us.msi.com/blog/statement-on-secure-boot) | Del | Settings → Security → Secure Boot veya Security → Secure Boot |
+| [Gigabyte anakartlı toplama PC](https://www.gigabyte.com/Support/Consumer/FAQ/4395) | Del | Bazı AM4 ve TRX40 kartlarda Advanced Mode → Boot → Secure Boot |
+| [ASRock anakartlı toplama PC](https://www.asrock.com/support/faq.asp?id=531) | F2 | Security → Secure Boot |
 
-**Markanız listede yoksa** ve Windows açık kalıyorsa Windows 11’de `Ayarlar → Sistem → Kurtarma → Gelişmiş başlangıç → Şimdi yeniden başlat` yolunu kullanın. Sonraki ekranda `Sorun Gider → Gelişmiş seçenekler → UEFI Üretici Yazılımı Ayarları` seçeneğini açın.
+**Windows 11 açık kalıyorsa** klavye tuşu yerine **Ayarlar → Sistem → Kurtarma → Gelişmiş başlangıç → Şimdi yeniden başlat** yolunu kullanabilirsiniz. Mavi menüde **Sorun Gider → Gelişmiş seçenekler → UEFI Üretici Yazılımı Ayarları → Yeniden başlat** yolunu izleyin.
 
-BIOS’un ana ekranında **yaklaşık 10 dakika bekleyin**.
+## 3. Yalnızca Secure Boot’u geçici olarak kapatın
 
-- **Bilgisayar burada kapanırsa** Windows henüz yüklenmeden belirti tekrarlanmış demektir. Testi burada durdurun. Özellikle güç kesiliyorsa BIOS güncellemesi denemeyin.
-- **Bilgisayar açık kalırsa** ikinci adıma geçin. Bu gözlem, Windows açıldıktan sonraki davranışla karşılaştırma yapmanızı sağlar.
-
-## 2. Yalnızca Secure Boot’u geçici olarak kapatın
+Şifreleme durumunu henüz kontrol etmediyseniz BIOS’tan değişiklikleri kaydetmeden çıkıp Windows’a dönün.
 
 > [!IMPORTANT]
-> BitLocker veya Cihaz Şifrelemesi açıksa BIOS ayarını değiştirmeden önce kurtarma anahtarınıza başka bir cihazdan erişebildiğinizi doğrulayın. Kişisel bilgisayar için [Microsoft kurtarma anahtarları sayfasını](https://aka.ms/myrecoverykey) kullanabilirsiniz. Anahtarınıza erişemiyorsanız ayarı değiştirmeden durun.
+> **Önce kurtarma anahtarınızı kontrol edin.** BitLocker ve Cihaz Şifrelemesi, diskteki dosyalarınızı şifreleyerek korur. Windows’ta “BitLocker’ı yönet”i arayabilir veya **Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi** sayfasına bakabilirsiniz. Şifreleme açıksa ayarı değiştirmeden önce bu bilgisayara ait **48 haneli kurtarma anahtarını başka bir cihazdan** açabildiğinizi doğrulayın. Kişisel Microsoft hesabınız için [kurtarma anahtarları sayfasını](https://aka.ms/myrecoverykey) kullanın. İş veya okul cihazında kurumunuzun bilgi işlem birimine başvurun. **Anahtarı kimseyle paylaşmayın.** Anahtara erişemiyorsanız veya şifreleme durumundan emin değilseniz bu adımda durun.
 
-1. BIOS’ta `Secure Boot`, `Secure Boot Control` veya `Enable Secure Boot` seçeneğini bulun.
-2. Ayarı `Disabled` ya da `Off` konumuna alın.
-3. `Save & Exit` ile kaydedip çıkın. Bilgisayar yeniden başlayacaktır.
+1. BIOS’a dönün ve Secure Boot’un mevcut değerini not edin. Ayar griyse, parola istiyorsa veya kendi modelinizin kılavuzunda karşılığı yoksa hiçbir şeyi değiştirmeden çıkın.
+2. Yalnızca **Secure Boot → Disabled/Off → Save & Exit** yolunu izleyin. Böylece özelliği kapatır ve değişikliği kaydederek çıkarsınız. Bazı ASUS masaüstü modellerinde bu seçenek **OS Type** adını taşır. Yalnızca modelinizin kılavuzu doğruluyorsa **Other OS** ile kapatın ve başlangıçtaki **Windows UEFI Mode** değerini not edin.
+3. **Clear TPM**, **Clear Secure Boot Keys**, **Restore Factory Keys** ve **Legacy/CSM** seçeneklerine dokunmayın. Bunlar güvenlik bilgilerini veya bilgisayarın açılış biçimini değiştirebilir. Secure Boot’u yalnızca karşılaştırma süresince kapalı tutun.
 
-Bu karşılaştırmada başka bir ayarı değiştirmeyin. `Key Management` menüsündeki anahtarları silmeyin, fabrika anahtarlarını yüklemeyin, TPM’yi temizlemeyin ve `Legacy/CSM` ayarına dokunmayın. Secure Boot seçeneği griyse tam modelinizin kılavuzuna bakın.
+Yeniden açılışta **BitLocker kurtarma ekranı** çıkarsa ekrandaki **anahtar kimliğini** diğer cihazdaki kayıtla eşleştirin. O kayda ait 48 haneli anahtarı yalnızca kendi bilgisayarınızın kurtarma ekranına girin.
 
-**Mavi BitLocker ekranı çıkarsa** ekrandaki anahtar kimliğiyle eşleşen 48 haneli kurtarma anahtarını girin. Bu ekranın gelmesi, bilgisayarın daha önce neden aniden kapandığını açıklamaz.
+## 4. Windows’ta aynı koşullarda deneyin
 
-## 3. Windows’ta 10 dakika bekleyip kapalı durumdan yeniden açın
+1. **Win + R** tuşlarına basın, `msinfo32` yazıp Enter’a basın. Açılan **Sistem Bilgisi → Sistem Özeti** ekranında **Güvenli Önyükleme Durumu** satırında **Kapalı** yazdığını doğrulayın. Başka bir değer görüyorsanız sonucu “kapalı” olarak değerlendirmeyin.
+2. Aynı güç kaynağıyla masaüstünde **10 dakika** bekleyin. Bu ilk denemede oyun veya donanımı zorlayan bir stres testi çalıştırmayın. Bilgisayar önceden örneğin 20 dakikada kapanıyorsa en az o süreyi esas alın. Kapanma olursa saati ve varsa hata kodunu kaydedin.
+3. Açık kalıyorsa çalışmalarınızı kaydedin ve **Başlat → Güç → Kapat** ile bilgisayarı kapatın. Güç düğmesiyle tekrar açıp aynı koşullarda aynı süre boyunca gözlemleyin.
 
-1. Windows açıldığında `Win + R` tuşlarına basın, `msinfo32` yazın ve Enter’a basın.
-2. **Güvenli Önyükleme Durumu** satırında **Kapalı** yazdığını doğrulayın.
-3. Aynı adaptör bağlıyken masaüstünde **10 dakika bekleyin**. İlk denemede oyun veya stres testi açmayın. Daha önce kapanma genellikle 15–20 dakika sonra oluyorsa gözlemi o süreye uzatın.
-4. Bilgisayar açık kaldıysa çalışmalarınızı kaydedin. Windows’tan **Kapat**’ı seçin. Tamamen kapandıktan sonra güç düğmesine bir kez basın ve önceki kapanmanın tekrar edip etmediğini gözlemleyin.
+## 5. Secure Boot açınca bilgisayar kapanıyor mu? Test sonuçlarını karşılaştırın
 
-| Gözlem | Sonraki adım |
-|---|---|
-| Secure Boot açıkken her açılışta birkaç dakika içinde kapanıyordu. Kapalıyken aynı koşullarda açık kaldı. | Ayarla kapanma arasında bağlantı olabilir. Mevcut BIOS sürümünü ve üreticinin sürüm notlarını kontrol edin. Tek başarılı test kesin neden göstermez. |
-| Secure Boot kapalıyken de kapandı. | Kapanma bu ayardan bağımsız olarak da gerçekleşebiliyor. BIOS güncellemesini erteleyin. Güç kaynağını, kapanma saatini ve varsa ekrandaki hata kodunu not edin. |
-| Adaptörle açılıyor, yalnızca bataryadan ilk açılışta sorun çıkıyor. | Bu ayrıntıyı kaydedin. Adaptörle geçirilen 10 dakika, bataryadan açılıştaki sorunun düzeldiğini göstermez. Güç ışığı yeniden sönüyorsa denemeyi zorlamayın. |
+| Gözleminiz | Sonraki adımınız |
+| --- | --- |
+| BIOS ana ekranında da kapanıyor. | Testi durdurun. Adaptör, güç beslemesi ve soğutmanın kontrolü için servise başvurun. BIOS güncellemesi yapmayın. |
+| BIOS’ta açık kalıyor, Windows’ta Secure Boot kapalıyken de kapanıyor. | Saati not edin. Windows’ta “Güvenilirlik geçmişini görüntüle”yi aratıp o saatteki hatalara bakın. Üretici desteğine sonucu bildirin. Kapanmalar sürerken güncelleme başlatmayın. |
+| Secure Boot kapalıyken iki denemede de kapanmıyor. | Bu, ayarla ilişkili olabileceğini düşündürür. On dakikalık gözlem tek başına nedeni kanıtlamaz. Modelinizin sürüm notlarına bakın ve koşullar güvenliyse 7. adımda ayar açıkken karşılaştırın. |
+| Yalnızca bataryadan ilk açılışta kapanıyor. | Adaptörlü testin bu koşulu sınamadığını unutmayın. Pil doluluğunu ve kapanma anını kaydedin. Üreticinin pil tanılamasını kullanın. Tekrarlanırsa batarya ve güç beslemesi için destek alın. |
 
-Windows Olay Görüntüleyicisi’nde `Kernel-Power 41` görürseniz bunu tek başına arıza teşhisi olarak değerlendirmeyin. Bu kayıt, önceki oturumun düzgün kapanmadığını bildirir.
+Windows’un **Kernel-Power 41** olay kaydı, önceki oturumun düzgün kapanmadığını bildirir. Tek başına kapanmanın nedenini göstermez. **BitLocker kurtarma ekranında** ise bilgisayar açık kalır ve şifreli diskin kilidini açacak anahtarı ister. Bu ekranı fiziksel güç kesintisi olarak değerlendirmeyin.
 
-## 4. Gerekliyse modelinize uygun BIOS güncellemesini değerlendirin
+## 6. Gerekiyorsa BIOS güncellemesini değerlendirin
 
-`msinfo32` ekranında **Sistem Modeli** ve **BIOS Sürümü/Tarihi** satırlarını not edin. Hazır marka bilgisayarda cihazın tam modelini, toplama masaüstünde anakartın tam modelini ve varsa donanım revizyonunu esas alın.
+**Güç kararlı değilse güncellemeyin.** Cihaz yakın zamanda adaptör takılıyken de güç kaybettiyse veya güç ışıkları aniden söndüyse, BIOS’ta 10 dakika açık kalmış olsa bile güncellemeyi erteleyin. Önce üretici desteğine başvurun.
+
+1. **Win + R → `msinfo32` → Sistem Özeti** yolunda **Sistem Modeli** ve **BIOS Sürümü/Tarihi** satırlarını not edin. Hazır dizüstü veya masaüstünde cihazın tam modelini ve gerekiyorsa ürün numarasını üreticinin sayfasıyla eşleştirin.
+2. Toplama bilgisayarda **Temel Kart Üreticisi / Temel Kart Ürünü** satırlarına bakın. Anakartın tam modelini ve varsa donanım revizyonunu (örneğin `rev. 1.2`) ürün etiketi, kutu veya üretici belgesiyle doğrulayın. Aynı ada sahip başka bir revizyonun dosyasını kullanmayın.
+3. Aşağıdaki resmî yoldan modelinizin **sürüm notlarını** okuyun. Yaşadığınız kapanma, güç yönetimi veya açılış sorunuyla ilgili bir düzeltme var mı kontrol edin. Model veya paket belirsizse güncellemeyi başlatmayın.
 
 | Marka | Resmî güncelleme yolu |
-|---|---|
-| ASUS dizüstü | [MyASUS veya ASUS destek sayfası](https://www.asus.com/support/faq/1008276/) |
-| Dell | [SupportAssist veya Dell Drivers & Downloads](https://www.dell.com/support/kbdoc/en-us/000124211/dell-bios-updates) |
-| HP | [HP Yazılım ve Sürücü İndirmeleri](https://support.hp.com/drivers) → ürün numarası → `BIOS` |
-| Lenovo | Lenovo Vantage → `System Update` veya [Lenovo PC Support](https://pcsupport.lenovo.com/) |
-| Acer | [Acer Drivers and Manuals](https://www.acer.com/support/drivers-and-manuals) → tam model → `BIOS/Firmware` |
-| MSI anakart | Tam modele ait dosya ve [M-FLASH rehberi](https://www.msi.com/support/technical_details/MB_BIOS_Update) |
-| Gigabyte anakart | [Gigabyte destek sayfası](https://www.gigabyte.com/Support) → anakart modeli ve revizyonu → `BIOS` → `Q-Flash` |
-| ASRock anakart | Tam modele ait dosya ve [ASRock BIOS güncelleme rehberi](https://www.asrock.com/support/BIOSIG.asp?cat=BIOS) |
+| --- | --- |
+| ASUS | Dizüstü veya hazır PC için [MyASUS veya ASUS Destek](https://www.asus.com/tr/support/faq/1008276/) üzerinden modelinizi bulun. Toplama PC’de [ASUS anakartlar için EZ Flash](https://www.asus.com/tr/support/faq/1012815/) kılavuzunu kullanın. |
+| Dell | [Dell BIOS güncelleme kılavuzuna](https://www.dell.com/support/kbdoc/en-us/000124211/dell-bios-updates) göre Servis Etiketi veya tam modelle uygun paketi bulun. |
+| HP | [HP Yazılım ve Sürücüler](https://support.hp.com/tr-tr/drivers) sayfasında ürünü seçip **BIOS** bölümünü açın. |
+| Lenovo | [Lenovo PC Support](https://pcsupport.lenovo.com/) üzerinden tam modelinizi seçin. [Güncelleme kılavuzunda](https://support.lenovo.com/tr/tr/solutions/ht500008) desteklenen modeller için Lenovo Vantage yolu da açıklanır. |
+| Acer | [Sürücüler ve Kılavuzlar](https://www.acer.com/tr-tr/support/drivers-and-manuals) sayfasında seri numarası veya SNID ile cihazı bulun, **BIOS/Firmware** bölümüne bakın. |
+| MSI anakart | [M-FLASH kılavuzuna](https://www.msi.com/support/technical_details/mb_bios_update) göre tam modelin destek sayfasındaki BIOS dosyasını kullanın. |
+| Gigabyte anakart | [Gigabyte Destek](https://www.gigabyte.com/Support) üzerinden tam model ve revizyonun BIOS dosyasını bulun. [Q-Flash kılavuzunu](https://www.gigabyte.com/MicroSite/121/tech_qflash.htm) izleyin. |
+| ASRock anakart | Modelin BIOS sayfasında belirtilen yöntemi izleyin. [Instant Flash kılavuzunu](https://www.asrock.com/support/BIOSIG.asp?cat=BIOS) yalnızca modeliniz bu yöntemi destekliyorsa kullanın. |
 
-Sürüm notlarında açılış, güç yönetimi veya sistem kararlılığıyla ilgili bir düzeltme olup olmadığına bakın. **Daha yeni bir sürüm bulunması, kapanmayı kesin olarak çözeceği anlamına gelmez.**
+**Güncellemeden önce** önemli dosyalarınızı yedekleyin. Şifreleme açıksa kurtarma anahtarına başka bir cihazdan erişimi tekrar kontrol edin. Üreticinin ve [Microsoft’un BitLocker yönergelerine](https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/suspend-bitlocker-protection-non-Microsoft-updates) göre gerekirse **Korumayı askıya al** seçeneğini kullanın. Bunun için diskin şifresini çözmeniz gerekmez.
 
-Güncelleme yapacaksanız önemli dosyalarınızı yedekleyin, BitLocker kurtarma anahtarınızı hazır bulundurun ve üreticinin korumayı geçici olarak askıya alma talimatını izleyin. Dizüstünde adaptörü bağlı tutun. BIOS yazılırken güç düğmesine basmayın veya cihazın elektriğini kesmeyin. Cihaz yakın zamanda adaptör bağlıyken de güç kaybettiyse, 10 dakikalık testi geçmiş olsa bile güncellemeyi erteleyin.
+Üreticinin güç talimatlarını izleyin. Dizüstünde adaptörü takın ve üreticinin istediği pil doluluğunu sağlayın. Güncelleme sürerken cihazı kapatmayın, adaptörü veya güncelleme için kullanılan USB belleği çıkarmayın.
 
-## 5. Secure Boot’u yeniden açıp sonucu doğrulayın
+## 7. Secure Boot’u yeniden açıp sonucu doğrulayın
 
-Güncelleme yaptıysanız **önce Windows’un normal açıldığını** görün. `msinfo32` üzerinden yeni BIOS sürümünü ve Secure Boot durumunu kontrol edin. Secure Boot hâlâ kapalıysa ve bilgisayar kararlı çalışıyorsa BIOS’a girip yalnızca bu ayarı `Enabled` yapın. Kaydedip çıkın.
+1. Güncelleme yaptıysanız önce Windows’un güncel BIOS ile düzgün açıldığını ve `msinfo32` içinde beklediğiniz **BIOS Sürümü/Tarihi** değerinin göründüğünü kontrol edin. Açılmıyorsa yeni ayar değişiklikleri yapmadan üretici desteğine başvurun.
+2. Kurtarma anahtarınız erişilebilir durumdayken BIOS’a dönün. Kapalıysa yalnızca **Secure Boot → Enabled/On → Save & Exit** yoluyla yeniden açın. ASUS modelinizde 3. adımda OS Type kullandıysanız başlangıçtaki **Windows UEFI Mode** değerine dönün.
+3. Windows’ta `msinfo32` açın ve **Güvenli Önyükleme Durumu → Açık** olduğunu doğrulayın. BitLocker’ı askıya aldıysanız **BitLocker’ı yönet** ekranında korumanın yeniden etkin olduğunu kontrol edin. Hâlâ askıdaysa **Korumayı sürdür** seçeneğini kullanın.
+4. Sonucu ilk kapanmanın koşuluyla karşılaştırın. İlk sorun bataryadan ilk açılıştaysa ve güç kararlıysa, dosyalarınızı kaydettikten sonra aynı pil koşulunda kapatıp yeniden açın. İlk sorun adaptörle ve belirli bir süre sonra oluştuysa aynı kaynağı ve süreyi kullanın.
 
-Windows açıldığında son kontrolü yapın:
+Kapanma tekrarlanırsa testleri durdurun. Üretici desteğine tam modeli, BIOS sürümünü ve **kendi ölçtüğünüz süreleri** bildirin. Örneğin “Adaptör takılıyken BIOS’ta 10 dakika açık kaldı. Secure Boot açıkken Windows’ta 2 dakika sonra kapandı. Kapalıyken aynı adaptörle iki açılışta da 10 dakika açık kaldı” şeklinde bir tarif, hangi koşulda kapanma yaşadığınızı gösterir.
 
-- [ ] `msinfo32` ekranında **Güvenli Önyükleme Durumu → Açık** görünüyor.
-- [ ] Bilgisayar, daha önce kapandığı süreyi aynı koşullarda kapanmadan geçirdi.
-- [ ] Kapalı durumdan yeniden açılışta ilk belirti tekrarlanmadı.
-- [ ] BitLocker geçici olarak askıya alındıysa koruma yeniden etkin.
+## Resmî kaynaklar
 
-Kapanma tekrarlanırsa aynı denemeyi defalarca yapmayın. Teknik desteğe **tam modeli, BIOS sürümünü, Secure Boot açık ve kapalıyken ne olduğunu, güç kaynağını ve kapanmaya kadar geçen süreyi** bildirin. “BIOS ekranında 10 dakika açık kalıyor, Windows’ta Secure Boot açıkken iki dakika içinde kapanıyor, kapalıyken aynı koşulda kapanmıyor” gibi bir gözlem, sorunun hangi aşamada araştırılması gerektiğini açıkça gösterir.
+- [Microsoft Desteği — Windows 11 ve Güvenli Önyükleme](https://support.microsoft.com/tr-tr/windows/security/devicesecurity/windows-11-and-secure-boot)
+- [Microsoft Learn — Beklenmedik kapanmalarda Kernel-Power 41 kaydını yorumlama](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart)
+- [Microsoft Learn — Üretici güncellemelerinde BitLocker korumasını askıya alma ve sürdürme](https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/suspend-bitlocker-protection-non-Microsoft-updates)
+
+**Hazırlayan:** [Mehmet Amed Ürey](https://github.com/mehmetamedurey)
